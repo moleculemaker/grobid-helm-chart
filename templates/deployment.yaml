@@ -25,6 +25,10 @@ spec:
           imagePullPolicy: {{ .Values.controller.imagePullPolicy | default "Always" }}
           ports:
             - containerPort: 8070
+{{- with .Values.extraEnv }}
+          env:
+            {{- toYaml . | nindent 12 }}
+{{- end }}
 {{- if .Values.enableGPU }}
       tolerations:
       - effect: NoSchedule
