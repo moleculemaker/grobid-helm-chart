@@ -5,4 +5,9 @@ controller:
 nodeSelector: {}
 enableGPU: false
 
+# Extra environment variables for the grobid container (list of EnvVar)
+# NOTE: the image already sets JAVA_OPTS=-Xmx4g, so prefer JAVA_TOOL_OPTIONS
+# for extra JVM flags rather than overriding JAVA_OPTS.
+extraEnv: []
+
 

@@ -1,1 +1,10 @@
 enableGPU: true
+
+# grobid 0.7.3 ships OpenJDK 8u362, whose cgroup v2 detection throws a
+# NullPointerException (CgroupV2Subsystem.getInstance) on the mmli2 nodes'
+# newer kernel, crashing dropwizard at startup. Disabling container support
+# skips the cgroup probe entirely; heap is still capped by the image's
+# JAVA_OPTS=-Xmx4g.
+extraEnv:
+  - name: JAVA_TOOL_OPTIONS
+    value: "-XX:-UseContainerSupport"
